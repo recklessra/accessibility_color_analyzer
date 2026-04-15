@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColorDrop Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="split-header">
+      <div class="brand">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <h1>ColorDrop</h1>
+      </div>
+      <button id="pick-btn" class="pick-button">Color Picker</button>
+    </header>
+
+    <div class="palette-container">
+      <div class="palette" id="palette-display">
+        <!-- Swatches generated via JS -->
+      </div>
+    </div>
+
+    <div class="wcag-card">
+      <h2 class="section-title">Accessibility (WCAG 2.1)</h2>
+      <div class="score-display">
+        <div class="score-main">
+          <div id="wcag-icon" class="status-icon success">✓</div>
+          <span id="wcag-status" class="status-text">Pass</span>
+        </div>
+        <div class="score-details">
+          <span id="wcag-ratio" class="ratio-value">7.1:1</span>
+          <span class="ratio-label">Contrast</span>
+        </div>
+      </div>
+      <p id="wcag-desc" class="wcag-desc">Primary vs. White: PASS (Large Text AA)</p>
+    </div>
+
+    <button id="copy-btn" class="action-button">Copy CSS Variables</button>
+
+    <div class="code-preview">
+      <pre><code id="css-preview">--color-primary: #3B82F6;
+--color-accent: #EC4899;
+--color-warning: #F59E0B;
+--color-success: #10B981;
+--color-bg: #FFFFFF;</code></pre>
+    </div>
+
+    <!-- Sponsor Area (A/B Test) -->
+    <a href="#" id="sponsor-link" class="sponsor-card" target="_blank">
+      <span class="sponsor-badge">Sponsored</span>
+      <div class="sponsor-content">
+        <strong id="sponsor-title"></strong>
+        <p id="sponsor-desc"></p>
+      </div>
+      <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+    </a>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
